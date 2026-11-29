@@ -6,6 +6,7 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.vscode/extensions.json
 
 # C extensions
 *.so

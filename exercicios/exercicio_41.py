@@ -47,3 +47,25 @@ print(data_inicio + relativedelta(second=50, minutes=10))
 print(delta)
 print(data_1_formatada)
 print(data_1_apenas_ano)
+
+# Agora, fazendo o exercício proposto.
+valor_total = 1_000_000
+data_inicial_emprestimo = datetime(2026, 12, 10)
+tempo_delta_emprestimo = relativedelta(years=5)
+data_final_emprestimo = data_inicial_emprestimo + tempo_delta_emprestimo
+data_parcelas = []
+data_parcela = data_inicial_emprestimo
+while data_parcela < data_final_emprestimo:
+    data_parcelas.append(data_parcela)
+    data_parcela += relativedelta(months=1)
+
+numero_parcelas = len(data_parcelas)
+valor_parcela = valor_total / numero_parcelas
+
+for data in data_parcelas:
+    print(data.strftime('%d/%m/%Y'), f'R${valor_parcela:,.2f}')
+
+print(
+    f'Você pegou R${valor_total:,.2f} para pagar em {tempo_delta_emprestimo.years} anos '
+    f'({numero_parcelas} meses) em parcelas de R${valor_parcela:,.2f}'
+)

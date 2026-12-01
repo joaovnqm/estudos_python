@@ -1,6 +1,7 @@
 # Exercício 41 - Usando a biblioteca datetime - Baseado na aula do curso do professor Otávio Miranda.
-from datetime import datetime
+from datetime import datetime, timedelta
 from pytz import timezone
+from dateutil.relativedelta import relativedelta
 
 # Colocando a data e a hora de forma direta.
 data_1 = datetime(2026, 12, 1, 11, 56, 37, tzinfo=timezone('America/Recife'))
@@ -22,6 +23,12 @@ data_5 = datetime.now(timezone('Asia/Tokyo'))
 data_6_timestamp = datetime.now().timestamp()
 data_6 = datetime.fromtimestamp(data_6_timestamp)
 
+# Somando tempo à data com o delta.
+data_inicio = datetime.strptime('28/05/2004 12:21:00', data_str_formato_brasil)
+data_fim = datetime.strptime('28/05/2026 12:45:00', data_str_formato_brasil)
+delta = timedelta(days=50, hours=2)
+delta = relativedelta(data_fim, data_inicio)
+
 # Fazendo o print das datas
 print(data_1)
 print(data_2)
@@ -30,3 +37,7 @@ print(data_4)
 print(data_5)
 print(data_6_timestamp)
 print(data_6)
+print(data_inicio + delta)
+print(data_inicio - delta)
+print(data_inicio + relativedelta(second=50, minutes=10))
+print(delta)

@@ -29,6 +29,10 @@ data_fim = datetime.strptime('28/05/2026 12:45:00', data_str_formato_brasil)
 delta = timedelta(days=50, hours=2)
 delta = relativedelta(data_fim, data_inicio)
 
+# Formatando datas para o padrão brasileiro.
+data_1_formatada = data_1.strftime(data_str_formato_brasil)
+data_1_apenas_ano = data_1.strftime('%Y'), data_1.year
+
 # Fazendo o print das datas
 print(data_1)
 print(data_2)
@@ -41,3 +45,5 @@ print(data_inicio + delta)
 print(data_inicio - delta)
 print(data_inicio + relativedelta(second=50, minutes=10))
 print(delta)
+print(data_1_formatada)
+print(data_1_apenas_ano)

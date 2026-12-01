@@ -1,0 +1,20 @@
+# Exercício 41 - Usando a biblioteca datetime - Baseado na aula do curso do professor Otávio Miranda.
+from datetime import datetime
+
+
+# Colocando a data e a hora de forma direta.
+data_1 = datetime(2026, 12, 1, 11, 56, 37)
+
+# Representando a data e a hora em formatos.
+data_str_data = '2026-12-01 12:00:00'
+data_str_formato = '%Y-%m-%d %H:%M:%S'
+data_2 = datetime.strptime(data_str_data, data_str_formato)
+
+data_str_data_brasil = '01/12/2026 12:14:29'
+data_str_formato_brasil = '%d/%m/%Y %H:%M:%S'
+data_3 = datetime.strptime(data_str_data_brasil, data_str_formato_brasil)
+
+# Fazendo o print das datas
+print(data_1)
+print(data_2)
+print(data_3)

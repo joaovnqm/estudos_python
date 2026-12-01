@@ -1,5 +1,11 @@
 # Exercício 42 - Usando a biblioteca calendar - Baseado na aula do curso do professor Otávio Miranda.
 import calendar
+import locale
+
+
+# Aplicando localização ao programa.
+locale.setlocale(locale.LC_ALL, 'pt_BR.UTF-8')
+print(locale.getlocale())
 
 # Imprimindo um calendário no terminal.
 print(calendar.calendar(2026))

@@ -15,7 +15,7 @@ print(frase_2, lista_palavras_2)
 for i, frase in enumerate(lista_palavras_2):
     lista_palavras_2_modificada.append(lista_palavras_2[i].strip())
     print(lista_palavras_2[i].strip())
-    
+
 # Agora, utilizando o join.
 frases_unidas = '-'.join(lista_palavras_2_modificada)
 print(frases_unidas)

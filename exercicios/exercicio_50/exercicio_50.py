@@ -16,6 +16,7 @@ CHROME_DRIVER_PATH = ROOT_FOLDER / 'drivers' / 'chromedriver.exe'
 
 def make_chrome_browser(*options: str) -> webdriver.Chrome:
     chrome_options = webdriver.ChromeOptions()
+    chrome_options.add_argument("--disable-blink-features=AutomationControlled")
     if options is not None:
         for option in options:
             chrome_options.add_argument(option)
@@ -33,7 +34,7 @@ def make_chrome_browser(*options: str) -> webdriver.Chrome:
 
 
 if __name__ == '__main__':
-    TIME_TO_WAIT = 5
+    TIME_TO_WAIT = 3
     options = ()
     browser = make_chrome_browser(*options)
     browser.get('https://www.google.com')
@@ -46,5 +47,7 @@ if __name__ == '__main__':
     search_input.send_keys('Hello World!')
     sleep(TIME_TO_WAIT)
     search_input.send_keys(Keys.RETURN)
+    sleep(TIME_TO_WAIT)
+    results = browser.find_elements(By.ID, 'search')
 
     sleep(TIME_TO_WAIT)

@@ -1,5 +1,8 @@
-# Exercício 49 - Usando a http  - Baseado na aula do curso do professor Otávio Miranda.
+# Exercício 49 - Usando a biblioteca requests e beautifulsoup - Baseado na aula do curso do professor Otávio Miranda.
 import requests
+from bs4 import BeautifulSoup
+import re
+
 
 url = 'http://localhost:8000/'
 response = requests.get(url)
@@ -7,3 +10,17 @@ response = requests.get(url)
 print(response.status_code)
 print(response.headers)
 print(response.content)
+
+# Utilizando BeautifulSoup
+raw_html = response.content
+parsed_html = BeautifulSoup(raw_html, 'html.parser', from_encoding='utf-8')
+if parsed_html.title is not None:
+    print(parsed_html.title.text)
+
+top_jobs_heading = parsed_html.select_one('#intro > div > div > article > h2')
+if top_jobs_heading is not None:
+    article = top_jobs_heading.parent
+
+    if article is not None:
+        for p in article.select('p'):
+            print(re.sub(r'\s{1,}', ' ', p.text).strip())

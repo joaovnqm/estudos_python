@@ -20,3 +20,26 @@ for page in reader.pages:
 page_0 = reader.pages[0]
 
 print(page_0.extract_text())
+
+
+# Gerando um PDF com apenas a primeira página da fonte.
+writer = PdfWriter()
+writer.add_page(page_0)
+
+with open(PASTA_NOVA / 'page_0_unica.pdf', 'wb') as arquivo:
+    writer.write(arquivo)  # type: ignore
+
+novo_writer = PdfWriter()
+
+with open(PASTA_NOVA / 'Novo_PDF.pdf', 'wb') as arquivo:
+    for page in reader.pages:
+        novo_writer.add_page(page)
+
+    novo_writer.write(arquivo)  # type: ignore
+
+# Gerando um PDF de cada página.
+for i, page in enumerate(reader.pages):
+    writer_por_pagina = PdfWriter()
+    with open(PASTA_NOVA / f'pagina{i}.pdf', 'wb') as arquivo:
+        writer_por_pagina.add_page(page)
+        writer_por_pagina.write(arquivo)  # type: ignore

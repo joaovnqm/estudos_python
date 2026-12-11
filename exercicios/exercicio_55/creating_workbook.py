@@ -1,4 +1,4 @@
-# Exercício 55 - Usando o deque da biblioteca openpyxl - Baseado na aula do curso do professor
+# Exercício 55 - Usando a biblioteca openpyxl - Baseado na aula do curso do professor
 # Otávio Miranda.
 from pathlib import Path
 from openpyxl import Workbook

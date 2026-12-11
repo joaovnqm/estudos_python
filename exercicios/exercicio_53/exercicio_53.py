@@ -1,6 +1,6 @@
 # Exercício 53 - Usando a biblioteca pypdf2 - Baseado na aula do curso do professor Otávio Miranda.
 from pathlib import Path
-from PyPDF2 import PdfReader, PdfWriter
+from PyPDF2 import PdfReader, PdfWriter, PdfMerger
 
 
 PASTA_RAIZ = Path(__file__).parent
@@ -31,6 +31,7 @@ with open(PASTA_NOVA / 'page_0_unica.pdf', 'wb') as arquivo:
 
 novo_writer = PdfWriter()
 
+# Gerando um PDF com todas as páginas da fonte.
 with open(PASTA_NOVA / 'Novo_PDF.pdf', 'wb') as arquivo:
     for page in reader.pages:
         novo_writer.add_page(page)
@@ -43,3 +44,16 @@ for i, page in enumerate(reader.pages):
     with open(PASTA_NOVA / f'pagina{i}.pdf', 'wb') as arquivo:
         writer_por_pagina.add_page(page)
         writer_por_pagina.write(arquivo)  # type: ignore
+
+# Realizando o merge de dois PDFs.
+files = [
+    PASTA_NOVA / 'pagina0.pdf',
+    PASTA_NOVA / 'pagina1.pdf'
+]
+
+merger = PdfMerger()
+for file in files:
+    merger.append(file)  # type: ignore
+
+with open(PASTA_NOVA / 'PDF_merged.pdf', 'wb') as arquivo:
+    merger.write(arquivo)  # type: ignore

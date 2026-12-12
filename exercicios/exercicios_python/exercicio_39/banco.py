@@ -1,6 +1,6 @@
 # Classe Banco. Possui autenticação de contas.
-import conta
-import cliente
+import exercicios.exercicios_python.exercicio_39.conta as conta
+import exercicios.exercicios_python.exercicio_39.cliente as cliente
 
 
 class Banco:

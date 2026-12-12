@@ -1,4 +1,5 @@
-from log import LogFileMixin
+from exercicios.exercicios_python.exercicio_35.log import LogFileMixin
+
 
 class Eletronico:
     def __init__(self, nome):
@@ -12,6 +13,7 @@ class Eletronico:
     def desligar(self):
         if self._ligado:
             self._ligado = False
+
 
 class Smartphone(Eletronico, LogFileMixin):
     def ligar(self):

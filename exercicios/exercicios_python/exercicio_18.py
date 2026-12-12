@@ -1,6 +1,6 @@
 # Exercício 18 - Filter
 # Utilizando os dados dos produtos como referência.
-from dados_exercicios.produtos import produtos
+from exercicios.exercicios_python.dados_exercicios.produtos import produtos
 
 # Utilizando a função filter para gerar uma nova lista de produtos filtrados com base em seu preço.
 novos_produtos = filter(lambda produto: produto['preco'] > 15, produtos)

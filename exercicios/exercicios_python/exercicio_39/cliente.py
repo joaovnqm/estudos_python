@@ -1,5 +1,5 @@
 # Módulo cliente.py - Possui as classes "Pessoa" e "Cliente" (que herda de pessoa). Ambas guardam informações importantes do cliente do banco.
-from conta import ContaCorrente, ContaPoupanca
+from exercicios.exercicios_python.exercicio_39.conta import ContaCorrente, ContaPoupanca
 
 
 class Pessoa:

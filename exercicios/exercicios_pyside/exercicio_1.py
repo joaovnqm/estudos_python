@@ -36,20 +36,30 @@ layout_1.addWidget(botao_2, 1, 2)
 layout_1.addLayout(layout_2, 2, 1, 1, 2)
 layout_2.addWidget(botao_3)
 
+
+def slot_example(status_bar):
+    status_bar.showMessage('O slot está sendo executado.')
+
+
+def another_slot(checked):
+    print('Está marcado?', checked)
+
+
 # Creating the status bar.
 status_bar = window.statusBar()
 status_bar.showMessage('Exibir mensagem na barra.')
-
-
-def slot_example():
-    print(123)
-
 
 # Creating the menu bar.
 menu = window.menuBar()
 first_menu = menu.addMenu('Primeiro menu')
 first_action = first_menu.addAction('Primeira ação')
-first_action.triggered.connect(slot_example)  # type: ignore
+first_action.triggered.connect(  # type: ignore
+    lambda: slot_example(status_bar)
+)
+
+second_action = first_menu.addAction('Segunda ação')
+second_action.setCheckable(True)
+second_action.triggered.connect(another_slot)  # type: ignore
 
 
 window.show()

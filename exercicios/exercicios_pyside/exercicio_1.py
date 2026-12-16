@@ -15,24 +15,24 @@ class MyWindow(QMainWindow):
         self.setCentralWidget(self.central_widget)
         self.setWindowTitle('Minha janela')
 
-        self.botao_1 = QPushButton('Texto do botão')
-        self.botao_1.setStyleSheet('font-size: 40px; color: red;')
+        self.button_1 = self.make_button('Texto do botão')
+        self.button_1.clicked.connect(self.clicked_button)
 
-        self.botao_2 = QPushButton('Texto do botão')
-        self.botao_2.setStyleSheet('font-size: 40px; color: green;')
+        self.button_2 = self.make_button('Texto do botão')
+        self.button_2.clicked.connect(self.clicked_button)
 
-        self.botao_3 = QPushButton('Texto do botão')
-        self.botao_3.setStyleSheet('font-size: 40px; color: yellow;')
+        self.button_3 = self.make_button('Texto do botão')
+        self.button_3.clicked.connect(self.clicked_button)
 
         # Creating two layouts and nesting one inside the other.
         self.layout_1 = QGridLayout()
         self.layout_2 = QVBoxLayout()
         self.central_widget.setLayout(self.layout_1)
 
-        self.layout_1.addWidget(self.botao_1, 1, 1)
-        self.layout_1.addWidget(self.botao_2, 1, 2)
+        self.layout_1.addWidget(self.button_1, 1, 1)
+        self.layout_1.addWidget(self.button_2, 1, 2)
         self.layout_1.addLayout(self.layout_2, 2, 1, 1, 2)
-        self.layout_2.addWidget(self.botao_3)
+        self.layout_2.addWidget(self.button_3)
 
         # Creating the status bar.
         self.status_bar = self.statusBar()
@@ -57,6 +57,15 @@ class MyWindow(QMainWindow):
     @Slot()
     def another_slot(self):
         print('Está marcado?', self.second_action.isChecked())
+
+    @Slot()
+    def clicked_button(self):
+        print('Você clicou no botão')
+
+    def make_button(self, text):
+        btn = QPushButton(text)
+        btn.setStyleSheet('font-size: 40px; color: red;')
+        return btn
 
 
 # Verifying the version of the PySide.

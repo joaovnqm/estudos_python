@@ -37,6 +37,7 @@ layout_1.addLayout(layout_2, 2, 1, 1, 2)
 layout_2.addWidget(botao_3)
 
 
+# Creating slots.
 def slot_example(status_bar):
     status_bar.showMessage('O slot está sendo executado.')
 

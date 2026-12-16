@@ -1,4 +1,4 @@
-# Exercício 1 - PySide6 Usando o deque da biblioteca collections - Baseado na aula do curso do
+# Exercício 1 - PySide6 - Baseado na aula do curso do
 # professor Otávio Miranda.
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import (QApplication, QPushButton, QWidget, QVBoxLayout, QGridLayout,

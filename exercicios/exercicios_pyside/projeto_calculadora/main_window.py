@@ -1,6 +1,4 @@
-import sys
-from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QWidget,
-                               QLabel)
+from PySide6.QtWidgets import (QMainWindow, QVBoxLayout, QWidget)
 
 
 class MainWindow(QMainWindow):
@@ -16,7 +14,10 @@ class MainWindow(QMainWindow):
         # Setting the window title.
         self.setWindowTitle('Calculadora')
 
-        # Adjusting the window size.
+    # Adjusting the window size.
     def adjustFixedSize(self):
         self.adjustSize()
         self.setFixedSize(self.width(), self.height())
+
+    def add_widget_v_Layout(self, widget: QWidget):
+        self.vertical_layout.addWidget(widget)

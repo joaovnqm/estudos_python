@@ -19,5 +19,5 @@ class MainWindow(QMainWindow):
         self.adjustSize()
         self.setFixedSize(self.width(), self.height())
 
-    def add_widget_v_Layout(self, widget: QWidget):
+    def add_to_v_Layout(self, widget: QWidget):
         self.vertical_layout.addWidget(widget)
